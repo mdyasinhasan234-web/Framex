@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="FrameX Fx Logo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1528" />
+      <stop offset="100%" stop-color="#070a14" />
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="55%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+    <linearGradient id="textGrad" x1="20" y1="26" x2="108" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9" />
+      <stop offset="60%" stop-color="#e0f2fe" />
+      <stop offset="100%" stop-color="#c4b5fd" />
+    </linearGradient>
+    <radialGradient id="glow" cx="32%" cy="22%" r="72%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Pro Tile -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="6" />
+  <rect x="7" y="7" width="114" height="114" rx="25" fill="url(#glow)" />
+
+  <!-- Iconic 2-Letter Monogram: Fx -->
+  <text
+    x="64"
+    y="83"
+    text-anchor="middle"
+    font-family="Inter, Segoe UI, Arial, sans-serif"
+    font-size="60"
+    font-weight="800"
+    letter-spacing="-2.5"
+    fill="url(#textGrad)"
+  >Fx</text>
+</svg>

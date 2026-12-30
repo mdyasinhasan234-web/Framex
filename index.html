@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrameX — Unified Video & Motion Studio</title>
+  <link rel="icon" type="image/svg+xml" href="logo-fx.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mode-edit">
+  <!-- Top Studio Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <img src="logo-fx.svg" alt="Fx" style="width:100%;height:100%;display:block;border-radius:7px;" />
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Frame<span>X</span></span>
+        <input id="projectName" class="project-name" value="Untitled Promo" title="Rename project" />
+      </div>
+    </div>
+
+    <!-- Premiere / AE Unified Mode Switcher -->
+    <nav class="mode-switch" aria-label="Workspace mode">
+      <button id="btnModeEdit" class="mode-btn active" data-mode="edit" title="Premiere-style editing workspace">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M2 5h16M2 10h10M2 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span data-i18n="modeEdit">Edit</span>
+      </button>
+      <button id="btnModeMotion" class="mode-btn" data-mode="motion" title="After Effects-style motion & VFX workspace">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3 16C6 6 14 14 17 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="3" cy="16" r="1.8" fill="currentColor"/><circle cx="17" cy="4" r="1.8" fill="currentColor"/></svg>
+        <span data-i18n="modeMotion">Motion &amp; FX</span>
+      </button>
+    </nav>
+
+    <div class="topbar-actions">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button id="btnLangEn" class="lang-btn active" data-lang="en">EN</button>
+        <button id="btnLangBn" class="lang-btn" data-lang="bn">বাংলা</button>
+      </div>
+      <select id="presetRes" class="ctrl-select" title="Canvas format">
+        <option value="1280x720">16:9 HD (1280×720)</option>
+        <option value="1920x1080">16:9 FHD (1920×1080)</option>
+        <option value="720x1280">9:16 Reel (720×1280)</option>
+        <option value="1080x1080">1:1 Square (1080×1080)</option>
+      </select>
+      <label class="btn btn-secondary" for="mediaInput" title="Import video, image, or audio">
+        <span data-i18n="import">+ Import</span>
+        <input id="mediaInput" type="file" accept="video/*,image/*,audio/*" multiple hidden />
+      </label>
+      <button id="btnRecordVO" class="btn btn-ghost" data-i18n="recordVO" title="Record offline microphone voiceover">● Mic VO</button>
+      <button id="btnThumb" class="btn btn-ghost" data-i18n="thumbBtn" title="Create 1280×720 YouTube thumbnail">Thumb</button>
+      <button id="btnSnapshot" class="btn btn-ghost" title="Export current frame as PNG">PNG</button>
+      <button id="btnExport" class="btn btn-primary" data-i18n="exportVideo" title="Export timeline as WebM video">Export Video</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left Panel: Media, Generators, Effects -->
+    <aside class="panel panel-left">
+      <div class="panel-tabs three-tabs">
+        <button class="tab-btn active" data-tab="create" data-i18n="tabCreate">Create</button>
+        <button class="tab-btn" data-tab="presets" data-i18n="tabPresets">Presets &amp; BG</button>
+        <button class="tab-btn" data-tab="effects" data-i18n="tabEffects">Effects</button>
+      </div>
+
+      <div id="tab-create" class="tab-pane active">
+        <section class="group">
+          <h3 class="group-title" data-i18n="groupGenerators">Procedural Generators</h3>
+          <div class="generator-grid">
+            <button class="gen-card" data-add="aurora">
+              <span class="gen-dot dot-fx"></span>
+              <div>
+                <strong data-i18n="gen_aurora">Aurora Mesh</strong>
+                <small data-i18n="gen_aurora_sub">Wave Shader BG</small>
+              </div>
+            </button>
+            <button class="gen-card" data-add="orbit">
+              <span class="gen-dot dot-math"></span>
+              <div>
+                <strong data-i18n="gen_orbit">Harmonic Orbit</strong>
+                <small data-i18n="gen_orbit_sub">Polar Math FX</small>
+              </div>
+            </button>
+            <button class="gen-card" data-add="grid">
+              <span class="gen-dot dot-grid"></span>
+              <div>
+                <strong data-i18n="gen_grid">Cyber Grid</strong>
+                <small data-i18n="gen_grid_sub">Perspective Lines</small>
+              </div>
+            </button>
+            <button class="gen-card" data-add="text">
+              <span class="gen-dot dot-text"></span>
+              <div>
+                <strong data-i18n="gen_text">Kinetic Text</strong>
+                <small data-i18n="gen_text_sub">Animated Title</small>
+              </div>
+            </button>
+            <button class="gen-card" data-add="ring">
+              <span class="gen-dot dot-ring"></span>
+              <div>
+                <strong data-i18n="gen_ring">Pulse Ring</strong>
+                <small data-i18n="gen_ring_sub">Motion Accent</small>
+              </div>
+            </button>
+            <button class="gen-card" data-add="particles">
+              <span class="gen-dot dot-part"></span>
+              <div>
+                <strong data-i18n="gen_particles">Star Field</strong>
+                <small data-i18n="gen_particles_sub">Vector Particles</small>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <section class="group">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;">
+            <h3 class="group-title" style="margin-bottom:0;" data-i18n="groupMedia">Imported Media</h3>
+            <button id="btnAutoSequence" class="kf-action-btn" data-i18n="btnAutoSeq" title="Join all imported clips back-to-back into one video">Merge All → 1</button>
+          </div>
+          <div id="mediaBin" class="media-bin">
+            <div class="empty-hint" data-i18n="emptyMedia">Import local video, image, or audio files to drop into your timeline.</div>
+          </div>
+        </section>
+
+        <section class="group motion-only">
+          <h3 class="group-title" data-i18n="groupLayers">Layer Stack</h3>
+          <div id="layerList" class="layer-list"></div>
+        </section>
+      </div>
+
+      <div id="tab-presets" class="tab-pane">
+        <section class="group">
+          <h3 class="group-title" data-i18n="groupMotionPresets">1-Click Motion Presets</h3>
+          <p class="hint-text" data-i18n="motionPresetsHint">Mister Horse-style instant animations for any selected layer.</p>
+          <div id="motionPresetsList" class="motion-presets-grid"></div>
+        </section>
+
+        <section class="group">
+          <h3 class="group-title" data-i18n="groupStudioBg">Studio &amp; Scenic Backgrounds</h3>
+          <p class="hint-text" data-i18n="studioBgHint">Click to insert a backdrop behind your subject or video.</p>
+          <div id="studioBgGrid" class="bg-swatch-grid"></div>
+        </section>
+
+        <section class="group">
+          <h3 class="group-title" data-i18n="groupSfx">Sound Effects (SFX)</h3>
+          <p class="hint-text" data-i18n="sfxHint">Preview or drop onto your timeline as a separate audio track.</p>
+          <div id="sfxList" class="sfx-list"></div>
+        </section>
+      </div>
+
+      <div id="tab-effects" class="tab-pane">
+        <section class="group">
+          <h3 class="group-title" data-i18n="groupPresets">Color Grade Presets</h3>
+          <div id="presetList" class="preset-grid"></div>
+        </section>
+
+        <section class="group">
+          <h3 class="group-title" data-i18n="groupEffectsLib">Effects Library</h3>
+          <p class="hint-text" data-i18n="effectsHint">Click to apply to the selected layer. Add custom effects inside js/effects.js.</p>
+          <div id="effectsCatalog" class="effects-catalog"></div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Center Preview Monitor -->
+    <section class="monitor-area">
+      <div class="monitor-toolbar">
+        <div class="monitor-info">
+          <span id="resBadge" class="badge">1280×720</span>
+          <span id="fpsBadge" class="badge">30 FPS</span>
+          <span id="selectedBadge" class="badge badge-accent">No Layer</span>
+        </div>
+        <div class="monitor-toggles">
+          <button id="btnGuides" class="icon-btn" data-i18n="gridBtn" title="Toggle rule-of-thirds & center guides">Grid</button>
+          <button id="btnLoop" class="icon-btn active" data-i18n="loopBtn" title="Toggle playback loop">Loop</button>
+        </div>
+      </div>
+
+      <div class="canvas-stage">
+        <div class="canvas-frame">
+          <canvas id="previewCanvas" width="1280" height="720"></canvas>
+        </div>
+        <div id="exportOverlay" class="export-overlay hidden">
+          <div class="export-box">
+            <strong data-i18n="rendering">Rendering Video…</strong>
+            <div class="progress-track"><div id="exportProgress" class="progress-fill"></div></div>
+            <span id="exportStatus">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="transport">
+        <div class="transport-left">
+          <span id="timecode" class="timecode">00:00.00</span>
+          <span class="time-sep">/</span>
+          <span id="durationDisplay" class="timecode muted">00:10.00</span>
+        </div>
+        <div class="transport-center">
+          <button id="btnStart" class="t-btn" title="Jump to start">|◀</button>
+          <button id="btnBack" class="t-btn" title="Step back">◀</button>
+          <button id="btnPlay" class="t-btn t-play" title="Play / Pause (Space)">▶</button>
+          <button id="btnFwd" class="t-btn" title="Step forward">▶</button>
+          <button id="btnEnd" class="t-btn" title="Jump to end">▶|</button>
+        </div>
+        <div class="transport-right">
+          <select id="playSpeed" class="ctrl-select small" title="Playback speed">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1.0×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2.0×</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Panel: Inspector, Keyframes & Math Curve Editor -->
+    <aside class="panel panel-right">
+      <div class="panel-header">
+        <h2 id="inspectorTitle" data-i18n="inspector">Inspector</h2>
+        <button id="btnKeyframeAll" class="kf-action-btn" data-i18n="addKF" title="Add keyframe at playhead (K)">◆ Add KF</button>
+      </div>
+      <div id="inspectorBody" class="inspector-body">
+        <div class="empty-hint" data-i18n="emptyInspector">Select a layer on the canvas or timeline to edit transforms, effects, and keyframes.</div>
+      </div>
+
+      <!-- Math Easing / Graph Editor (Always prominent in Motion mode) -->
+      <div class="curve-panel">
+        <div class="curve-header">
+          <span data-i18n="easingCurve">Easing Curve</span>
+          <select id="easingSelect" class="ctrl-select small" title="Select easing function">
+            <option value="linear">Linear</option>
+            <option value="easeInOut" selected>Ease In/Out</option>
+            <option value="easeOut">Ease Out</option>
+            <option value="easeIn">Ease In</option>
+            <option value="cubic">Cubic Smooth</option>
+            <option value="bounce">Bounce</option>
+            <option value="elastic">Spring Elastic</option>
+          </select>
+        </div>
+        <canvas id="curveCanvas" width="260" height="110"></canvas>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Bottom Multi-Track Timeline -->
+  <section class="timeline-shell">
+    <div class="timeline-toolbar">
+      <div class="tl-tools">
+        <button id="btnUndo" class="tl-btn" data-i18n="undo" title="Undo (Ctrl+Z)">↶ Undo</button>
+        <button id="btnSplit" class="tl-btn" data-i18n="split" title="Split selected clip at playhead (S)">✂ Split</button>
+        <button id="btnDuplicate" class="tl-btn" data-i18n="duplicate" title="Duplicate selected clip (Ctrl+D)">⧉ Duplicate</button>
+        <button id="btnDelete" class="tl-btn danger" data-i18n="delete" title="Delete selected clip (Delete)">✕ Delete</button>
+        <button id="btnAddKF" class="tl-btn accent" data-i18n="keyframe" title="Add transform keyframe at playhead (K)">◆ Keyframe</button>
+      </div>
+      <div class="tl-zoom">
+        <span data-i18n="duration">Duration</span>
+        <input id="durationInput" type="number" min="3" max="120" value="10" class="mini-input" />
+        <span>s</span>
+        <span class="divider"></span>
+        <span data-i18n="zoom">Zoom</span>
+        <input id="tlZoom" type="range" min="40" max="200" value="90" />
+      </div>
+    </div>
+
+    <div class="timeline-body">
+      <div class="track-headers" id="trackHeaders">
+        <div class="ruler-spacer" data-i18n="layersLabel">LAYERS</div>
+        <div id="trackHeaderList"></div>
+      </div>
+      <div class="timeline-scroll" id="timelineScroll">
+        <div class="timeline-canvas" id="timelineTrackArea">
+          <canvas id="rulerCanvas" height="28"></canvas>
+          <div id="trackRows"></div>
+          <div id="playhead" class="playhead" style="left:0px;">
+            <div class="playhead-head"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offline Thumbnail Maker Modal -->
+  <div id="thumbModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-i18n="thumbModalTitle">Thumbnail Maker (1280×720)</h3>
+        <button id="btnCloseThumb" class="fx-mini-btn">✕</button>
+      </div>
+      <div class="prop-row wide">
+        <label data-i18n="thumbHeadline">Headline</label>
+        <input id="thumbTitleInput" type="text" value="HOW I MADE THIS" />
+      </div>
+      <div class="prop-row wide">
+        <label data-i18n="thumbBadge">Badge</label>
+        <input id="thumbBadgeInput" type="text" value="NEW" />
+      </div>
+      <div class="prop-row wide">
+        <label data-i18n="thumbAccent">Accent</label>
+        <input id="thumbAccentInput" type="color" value="#22d3ee" />
+      </div>
+      <button id="btnDownloadThumb" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;" data-i18n="thumbDownload">Download Thumbnail PNG</button>
+    </div>
+  </div>
+
+  <!-- Subtle Status Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
